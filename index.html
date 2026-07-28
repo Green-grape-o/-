@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유명고등학교 - 열매위키</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: #f0f2f5;
+            color: #373a3c;
+            margin: 0;
+            padding: 0;
+            line-height: 1.65;
+            font-size: 14.5px;
+        }
+
+        /* 상단 네비게이션 바 */
+        header {
+            background: #008275;
+            color: white;
+            padding: 10px 20px;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* 메인 컨테이너 */
+        .container {
+            max-width: 1150px;
+            margin: 20px auto;
+            padding: 25px 30px;
+            background: white;
+            border: 1px solid #dce1e6;
+            border-radius: 4px;
+        }
+
+        /* 문서 헤더 및 상단 버튼 */
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid #008275;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        h1.doc-title {
+            font-size: 30px;
+            margin: 0;
+            font-weight: bold;
+            color: #111;
+        }
+        .doc-buttons {
+            display: flex;
+            gap: 4px;
+        }
+        .btn-wiki {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            color: #495057;
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 3px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-wiki:hover {
+            background-color: #dee2e6;
+        }
+
+        /* 최근 수정 시각 안내 바 */
+        .info-bar {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #008275;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        /* 나무위키 특유의 우측 인포박스 */
+        .infobox {
+            width: 350px;
+            border: 2px solid #008275;
+            background: #fff;
+            font-size: 13px;
+            float: right;
+            margin-left: 20px;
+            margin-bottom: 15px;
+            border-collapse: collapse;
+        }
+        .infobox-title {
+            background: #008275;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            font-size: 16px;
+        }
+        .infobox-img {
+            text-align: center;
+            padding: 25px 10px;
+            background: #fafafa;
+            border-bottom: 1px solid #ccc;
+            color: #888;
+            font-size: 12px;
+        }
+        .infobox table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        .infobox th {
+            background: #f1f3f5;
+            width: 33%;
+            text-align: center;
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .infobox td {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+        }
+
+        /* 나무위키 상단 틀 */
+        .wiki-macro-box {
+            border: 1px solid #008275;
+            border-left: 5px solid #008275;
+            background-color: #f2f9f8;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            border-radius: 2px;
+        }
+
+        /* 목차 */
+        .toc {
+            border: 1px solid #ccc;
+            background: #fafafa;
+            width: fit-content;
+            min-width: 290px;
+            padding: 10px 15px;
+            margin: 15px 0 25px 0;
+            display: inline-block;
+        }
+        .toc-title {
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        .toc-toggle {
+            font-size: 11px;
+            color: #0275d8;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        .toc ol {
+            margin: 8px 0 0 0;
+            padding-left: 20px;
+            font-size: 13.5px;
+        }
+        .toc li {
+            margin-bottom: 2px;
+        }
+
+        /* 소제목 */
+        h2 {
+            font-size: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4px;
+            margin-top: 38px;
+            margin-bottom: 12px;
+            color: #008275;
+            font-weight: bold;
+        }
+        h3 {
+            font-size: 16px;
+            color: #333;
+            margin-top: 22px;
+            margin-bottom: 8px;
+            border-left: 4px solid #008275;
+            padding-left: 8px;
+        }
+
+        a {
+            color: #0275d8;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* 위키 문법 요소 */
+        .del {
+            text-decoration: line-through;
+            color: #777;
+        }
+        .footnote {
+            font-size: 10px;
+            color: #0275d8;
+            vertical-align: super;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .wiki-quote {
+            background-color: #f8f9fa;
+            border-left: 3px solid #6c757d;
+            padding: 10px 14px;
+            margin: 10px 0;
+            color: #495057;
+            font-size: 13.5px;
+        }
+
+        /* 위키 표 스타일 */
+        table.wiki-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            font-size: 13.5px;
+        }
+        table.wiki-table th, table.wiki-table td {
+            border: 1px solid #ccc;
+            padding: 7px 10px;
+        }
+        table.wiki-table th {
+            background: #f1f3f5;
+            text-align: center;
+        }
+
+        /* 하단 각주 */
+        .footnotes-area {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #555;
+        }
+        .footnotes-area div {
+            margin-bottom: 4px;
+        }
+
+        /* 푸터 */
+        .footer {
+            text-align: center;
+            color: #868e96;
+            margin-top: 50px;
+            padding-top: 20px;
+            font-size: 12px;
+            border-top: 1px solid #e9ecef;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .infobox {
+                float: none;
+                width: 100%;
+                margin-left: 0;
+            }
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#">열매위키</a>
+</header>
+
+<div class="container">
+
+    <div class="document-header">
+        <h1 class="doc-title">유명고등학교</h1>
+        <div class="doc-buttons">
+            <button class="btn-wiki">편집</button>
+            <button class="btn-wiki">토론</button>
+            <button class="btn-wiki">역사</button>
+            <button class="btn-wiki">ACL</button>
+        </div>
+    </div>
+
+    <div class="info-bar">
+        최근 수정 시각: <span id="current-time"></span>
+    </div>
+
+    <div class="wiki-content">
+
+        <div class="infobox">
+            <div class="infobox-title">유명고등학교<br><span style="font-size:11px; font-weight:normal;">Yumyeong High School / 有名高等學校</span></div>
+            <div class="infobox-img">[ 학교 전경 / 교표 사진 ]</div>
+            <table>
+                <tr>
+                    <th>교훈</th>
+                    <td>성실(誠實), 창의(創意), 봉사(奉仕)</td>
+                </tr>
+                <tr>
+                    <th>개교</th>
+                    <td>2000년 3월 1일</td>
+                </tr>
+                <tr>
+                    <th>유형</th>
+                    <td>일반계 고등학교</td>
+                </tr>
+                <tr>
+                    <th>성별</th>
+                    <td>남녀공학</td>
+                </tr>
+                <tr>
+                    <th>교장</th>
+                    <td>김열매 (제8대)</td>
+                </tr>
+                <tr>
+                    <th>관할 교육청</th>
+                    <td>서울특별시교육청</td>
+                </tr>
+                <tr>
+                    <th>학생 수</th>
+                    <td>748명 <span style="font-size:11px; color:#666;">(2026년 기준)</span></td>
+                </tr>
+                <tr>
+                    <th>교직원 수</th>
+                    <td>68명</td>
+                </tr>
+                <tr>
+                    <th>주소</th>
+                    <td>서울특별시 OO구 OO로 123 (OO동)</td>
+                </tr>
+                <tr>
+                    <th>상징 색</th>
+                    <td style="color:#008275; font-weight:bold;">■ 에메랄드 그린</td>
+                </tr>
+                <tr>
+                    <th>웹사이트</th>
+                    <td><a href="#">유명고 홈페이지</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="wiki-macro-box">
+            📌 <strong>안내:</strong> 이 문서는 <strong>유명고등학교</strong>에 대해 다룹니다. 동명의 다른 시설에 대해서는 <a href="#">유명고(동음이의어)</a> 문서를 참고하십시오.
+        </div>
+
+        <div class="toc">
+            <div class="toc-title">
+                <span>목차</span>
+                <span class="toc-toggle" onclick="toggleToc()">[접기]</span>
+            </div>
+            <ol id="toc-list">
+                <li><a href="#intro">1. 개요</a></li>
+                <li><a href="#history">2. 연혁</a></li>
+                <li><a href="#symbol">3. 상징</a>
+                    <ol>
+                        <li><a href="#symbol-flower">3.1. 교목 / 교화</a></li>
+                        <li><a href="#symbol-song">3.2. 교가</a></li>
+                    </ol>
+                </li>
+                <li><a href="#academics">4. 학업 및 분위기</a></li>
+                <li><a href="#facility">5. 층별 학교 시설</a>
+                    <ol>
+                        <li><a href="#facility-main">5.1. 본관</a></li>
+                        <li><a href="#facility-new">5.2. 신관 및 체육관</a></li>
+                    </ol>
+                </li>
+                <li><a href="#dress">6. 복장 및 학칙</a></li>
+                <li><a href="#food">7. 급식 및 매점</a></li>
+                <li><a href="#event">8. 주요 학사 행사</a></li>
+                <li><a href="#club">9. 동아리 및 학생회</a></li>
+                <li><a href="#traffic">10. 교통 및 주변 상권</a></li>
+                <li><a href="#incidents">11. 사건 사고</a>
+                    <ol>
+                        <li><a href="#incidents-1">11.1. 2018년 야간자율학습 대정전 사건</a></li>
+                        <li><a href="#incidents-2">11.2. 2022년 길고양이 '나비' 교실 난입 해프닝</a></li>
+                        <li><a href="#incidents-3">11.3. 2023년 매점 초코슈 대란</a></li>
+                    </ol>
+                </li>
+                <li><a href="#etc">12. 여담</a></li>
+            </ol>
+        </div>
+
+        <h2 id="intro">1. 개요</h2>
+        <p>
+            대한민국 서울특별시 OO구에 위치한 공립 일반계 고등학교.<br>
+            2000년에 개교하였으며, 인근 지역 고등학교 중 시설이 깔끔하고 면학 분위기가 비교적 잘 조성된 편으로 평가받는다.<a href="#fn-1" class="footnote" id="ref-1">[1]</a>
+        </p>
+
+        <h2 id="history">2. 연혁</h2>
+        <table class="wiki-table">
+            <tr>
+                <th style="width:130px;">날짜</th>
+                <th>내용</th>
+            </tr>
+            <tr>
+                <td style="text-align:center;">1999-12-28</td>
+                <td>유명고등학교 설립 인가</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">2000-03-01</td>
+                <td>유명고등학교 개교 및 제1회 입학식 (초대 이유명 교장 취임)</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">2005-05-10</td>
+                <td>신관 건물 완공 및 도서관 '지혜의 숲' 개관</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">2012-09-01</td>
+                <td>다목적 체육관 '열매관' 개관 및 인조잔디 운동장 조성</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">2024-03-01</td>
+                <td>제8대 김열매 교장 취임</td>
+            </tr>
+        </table>
+
+        <h2 id="symbol">3. 상징</h2>
+        
+        <h3 id="symbol-flower">3.1. 교목 / 교화</h3>
+        <ul>
+            <li><strong>교목 - 소나무:</strong> 언제나 푸르름을 잃지 않는 기상과 절개를 상징한다.</li>
+            <li><strong>교화 - 개나리:</strong> 희망과 평화, 그리고 새로운 출발을 상징한다.</li>
+        </ul>
+
+        <h3 id="symbol-song">3.2. 교가</h3>
+        <div class="wiki-quote">
+            <strong>1절</strong><br>
+            관악의 맑은 정기 가슴에 품고 / 배움의 높은 뜻을 넓게 펼치자<br>
+            성실과 창의로 길을 열어가는 / 자라나는 희망의 터 유명고교<br><br>
+            <strong>2절</strong><br>
+            한강의 푸른 물결 가슴에 안고 / 학문의 깊은 뜻을 갈고닦아서<br>
+            세계로 미래로 나아가는 주역 / 찬란히 빛나리라 유명고교<br><br>
+            <strong>후렴</strong><br>
+            아아 빛나라 우리의 고향 / 영원히 이어지리 유명고등학교
+        </div>
+
+        <h2 id="academics">4. 학업 및 분위기</h2>
+        <p>
+            내신 따기가 아주 쉽지도, 그렇다고 과도하게 어렵지도 않은 무난한 일반계 고등학교의 특성을 보인다.
+        </p>
+        <ul>
+            <li><strong>국영수 시험 난이도:</strong> 영어의 경우 변별력을 위해 수행평가 비중과 외부 지문 출제 비율이 높은 편이다. 수학은 중간고사는 평이하나 기말고사에서 난이도가 크게 상승하는 패턴을 보인다.</li>
+            <li><strong>수시/정시 성향:</strong> 학교 차원에서 생기부 기록을 꼼꼼하게 챙겨주는 편이라 수시(학생부종합전형) 준비생 비율이 높다. 상위권 학생들은 2학년 2학기부터 야간자율학습실 '지혜의 숲' 정독실에 상주한다.</li>
+        </ul>
+
+        <h2 id="facility">5. 층별 학교 시설</h2>
+        
+        <h3 id="facility-main">5.1. 본관</h3>
+        <table class="wiki-table">
+            <tr>
+                <th style="width:80px;">층수</th>
+                <th>주요 시설</th>
+            </tr>
+            <tr>
+                <td style="text-align:center;">5층</td>
+                <td>3학년 교실, 3학년 교무실, 면학실(지혜의 숲 2관)</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">4층</td>
+                <td>2학년 교실, 2학년 교무실, 미술실</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">3층</td>
+                <td>1학년 교실, 1학년 교무실, 음악실, 홈베이스</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">2층</td>
+                <td>본교무실, 방송실, 학생회실, 진로진학상담실</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">1층</td>
+                <td>행정실, 교장실, 보건실, 중앙 현관</td>
+            </tr>
+        </table>
+
+        <h3 id="facility-new">5.2. 신관 및 체육관</h3>
+        <ul>
+            <li><strong>신관 1~2층:</strong> 1층은 학생 급식실과 매점이 있으며, 2층에는 중앙 도서관과 과학실(물리·화학·생명과학실)이 위치한다.</li>
+            <li><strong>체육관 (열매관):</strong> 2012년에 완공된 건물로, 바닥 상태가 매우 양호하다. 입학식, 졸업식 및 유명 축제 무대가 여기서 개최된다.</li>
+        </ul>
+
+        <h2 id="dress">6. 복장 및 학칙</h2>
+        <ul>
+            <li><strong>동복:</strong> 네이비색 자켓과 에메랄드 그린 포인트 넥타이가 특징이다. 핏이 깔끔하여 학생들의 만족도가 높은 편.</li>
+            <li><strong>하복 / 생활복:</strong> 쿨메쉬 소재의 네이비 생활복 상의와 편안한 반바지로 구성되어 있다. 여름철 통풍이 잘 된다.</li>
+            <li><strong>체육복:</strong> 학년 구분을 위해 카라 선 색상이 다르다 (2026년 기준 1학년: 노랑, 2학년: 파랑, 3학년: 초록).</li>
+            <li><strong>복장 규정:</strong> 등교 시 사복 외투 패딩 안에 반드시 교복 상의를 착용해야 하는 기본 학칙이 존재한다.<a href="#fn-2" class="footnote" id="ref-2">[2]</a></li>
+        </ul>
+
+        <h2 id="food">7. 급식 및 매점</h2>
+        <h3>7.1. 급식</h3>
+        <p>
+            관내 고등학교 중 급식 만족도 조사에서 상위권을 고수하고 있다. 시험 마지막 날 나오는 '수제버거 세트'나 '치밥 메뉴'가 유명하다.
+        </p>
+        <h3>7.2. 매점</h3>
+        <p>
+            신관 1층 끝자락에 위치. 2교시 끝난 직후 쉬는시간 10분 동안 엄청난 인파가 몰린다. 인기 품목은 '초코슈'와 '바비큐 핫도그'.
+        </p>
+
+        <h2 id="event">8. 주요 학사 행사</h2>
+        <ul>
+            <li><strong>5월 - 한마음 체육대회:</strong> 반별 맞춤 반티 착용이 허용되며, 반간 줄다리기와 계주 경기가 하이라이트다.</li>
+            <li><strong>7월 - 동아리 발표회:</strong> 1학기 마무리를 겸해 각 동아리에서 준비한 성과물을 전시하고 체험 부스를 운영한다.</li>
+            <li><strong>10월 - 유명 축제 (열매제):</strong> 오전에는 동아리 부스 체험, 오후에는 체육관에서 장기자랑 및 외부 찬조 공연이 펼쳐진다.</li>
+        </ul>
+
+        <h2 id="club">9. 동아리 및 학생회</h2>
+        <table class="wiki-table">
+            <tr>
+                <th style="width:120px;">분야</th>
+                <th>동아리명</th>
+                <th>설명</th>
+            </tr>
+            <tr>
+                <td style="text-align:center;">학술</td>
+                <td>EUREKA, 로그</td>
+                <td>과학 실험 및 수학 논술 탐구반. 생기부 작성을 위해 인기가 높다.</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">공연예술</td>
+                <td>MusiC (밴드부), BEAT (댄스부)</td>
+                <td>축제 무대 시 가장 큰 환호를 받는 전통의 인기 동아리.</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">언론/방송</td>
+                <td>YBS (방송부)</td>
+                <td>아침 방송 및 점심시간 신청곡 방송을 담당한다. <span class="del">방학에도 출근한다.</span></td>
+            </tr>
+        </table>
+
+        <h2 id="traffic">10. 교통 및 주변 상권</h2>
+        <h3>10.1. 버스</h3>
+        <p>학교 정문 앞 '유명고등학교' 정류장에 5511번, 7012번 버스가 정차한다.</p>
+
+        <h3>10.2. 지하철 및 학교 주변</h3>
+        <p>
+            지하철 2호선 OO역 3번 출구에서 도보 12분 거리. 학교 입구 오르막길 경사가 가파른 편이라 등교 시간 오르막길은 악명이 높다.<br>
+            학교 후문 근처 '분식 대장' 떡볶이집은 방과 후 학생들의 필수 코스로 자리 잡고 있다.
+        </p>
+
+        <h2 id="incidents">11. 사건 사고</h2>
+        
+        <h3 id="incidents-1">11.1. 2018년 야간자율학습 대정전 사건</h3>
+        <p>
+            2018년 11월 중간고사 대비 기간 중 밤 8시경, 학교 인근 변전소 이상으로 본관 전체가 정전되는 사건이 발생했다.
+            컴컴해진 교실에서 야자를 하던 고3 학생들이 환호성을 질렀으나, 불과 15분 만에 비상발전기가 가동되어 강제 야자 재개(...)라는 안타까운 결과를 맞았다.
+        </p>
+
+        <h3 id="incidents-2">11.2. 2022년 길고양이 '나비' 교실 난입 해프닝</h3>
+        <p>
+            2022년 5월, 학교에 자주 머물던 길고양이 '나비'가 창문을 타고 2학년 3반 교실로 난입했다.
+            당시 영어 수업 중이었으나 고양이가 교탁 위에 앉아 내려올 생각을 안 하자, 결국 영어 선생님까지 합세하여 30분 동안 즉석 '고양이 감상회'가 열리는 해프닝이 벌어졌다.
+        </p>
+
+        <h3 id="incidents-3">11.3. 2023년 매점 초코슈 대란</h3>
+        <p>
+            2023년 2학기 초, 매점 최고 인기 메뉴인 '초코슈'의 납품업체 사정으로 2주간 공급이 중단된 적이 있다.
+            점심시간마다 초코슈를 사지 못한 전교생들의 불만이 폭주하자, 학생회가 교장선생님 면담을 신청하여 대체 품목으로 '초코 롤케이크'를 긴급 도입시켰던 유명한 서사다.
+        </p>
+
+        <h2 id="etc">12. 여담</h2>
+        <ul>
+            <li>여름철 언덕길 등교가 힘들어 여름 한정으로 사복 체육복 반바지 등교를 임시 허용해 준 적이 있다.</li>
+            <li>신관 3층 정수기가 학교 내에서 가장 차가운 물이 나오기로 소문나 있다.</li>
+            <li><span class="del">3학년 4반 교실 시계는 항상 3분 빠르다는 소문이 있다.</span></li>
+            <li>학교 교가 2절 가사를 완벽히 외워서 부르는 학생이 생각보다 드물다.</li>
+        </ul>
+
+        <div class="footnotes-area">
+            <div id="fn-1"><a href="#ref-1" style="color:#0275d8;">[1]</a> 2024년 시교육청 학교 시설 만족도 조사 우수 학교 선정.</div>
+            <div id="fn-2"><a href="#ref-2" style="color:#0275d8;">[2]</a> 선도부 지도 교사에 따라 단속 기준이 유연하게 적용되기도 한다.</div>
+        </div>
+
+    </div>
+
+    <div style="clear:both;"></div>
+
+    <div class="footer">
+        콘텐츠는 CC BY-NC-SA 2.0 KR에 따라 제공됩니다. (단, 라이선스가 명시된 일부 문서 및 삽화 제외)<br>
+        기여하신 문서의 저작권은 각 기여자에게 있으며, 각 기여자는 기여하신 부분의 저작권을 갖습니다.<br><br>
+        열매위키는 백과사전이 아니며 검증되지 않았거나 편향된 서술이 있을 수 있습니다.
+    </div>
+
+</div>
+
+<script>
+    // 현재 시각 자동 업데이트
+    const now = new Date();
+    const formattedDate = now.getFullYear() + '-' + 
+        String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+        String(now.getDate()).padStart(2, '0') + ' ' + 
+        String(now.getHours()).padStart(2, '0') + ':' + 
+        String(now.getMinutes()).padStart(2, '0') + ':' +
+        String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('current-time').innerText = formattedDate;
+
+    // 목차 접기/펴기
+    function toggleToc() {
+        const tocList = document.getElementById('toc-list');
+        const toggleBtn = document.querySelector('.toc-toggle');
+        
+        if (tocList.style.display === 'none') {
+            tocList.style.display = 'block';
+            toggleBtn.innerText = '[접기]';
+        } else {
+            tocList.style.display = 'none';
+            toggleBtn.innerText = '[펼치기]';
+        }
+    }
+</script>
+
+</body>
+</html>
